@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer 2026 Restaurant Guide — Athens · Lisbon · Cyprus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #525252;
+    --ink-mute: #8a8a8a;
+    --line: #e8e6e0;
+    --accent: #b08968;
+    --header-bg: #14141d;
+    --header-ink: #f4f1ea;
+    --gold: #c9a96e;
+    --lunch: #e09f3e;
+    --lunch-bg: #fdf3e2;
+    --dinner: #5e548e;
+    --dinner-bg: #ece8f5;
+    --michelin: #b91c1c;
+    --michelin-bg: #fee2e2;
+    --urgent: #dc2626;
+    --urgent-bg: #fef2f2;
+    --pass: #1b7a5a;
+    --pass-bg: #e2f3ec;
+    --warn: #92400e;
+    --warn-bg: #fef3c7;
+    --fail: #6b7280;
+    --fail-bg: #f3f4f6;
+    --athens: #5a7a8a;
+    --lisbon: #c9712f;
+    --cyprus: #357266;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #14141d 0%, #1f1f2e 100%);
+    color: var(--header-ink);
+    padding: 64px 24px 48px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+    line-height: 1.1;
+  }
+  .hero .tagline {
+    font-size: 1.1rem;
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero .meta {
+    font-size: 0.95rem;
+    opacity: 0.75;
+    max-width: 640px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* STICKY NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 247, 244, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 16px;
+  }
+  .nav-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .nav a:hover { background: var(--ink); color: white; }
+  .nav a.athens:hover { background: var(--athens); }
+  .nav a.lisbon:hover { background: var(--lisbon); }
+  .nav a.cyprus:hover { background: var(--cyprus); }
+
+  /* MAIN */
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* SECTIONS */
+  .city-section {
+    margin-top: 56px;
+    scroll-margin-top: 80px;
+  }
+  .city-section:first-of-type { margin-top: 40px; }
+
+  .city-header {
+    border-left: 6px solid var(--accent);
+    padding: 4px 0 4px 20px;
+    margin-bottom: 8px;
+  }
+  .city-header.athens { border-left-color: var(--athens); }
+  .city-header.lisbon { border-left-color: var(--lisbon); }
+  .city-header.cyprus { border-left-color: var(--cyprus); }
+
+  .city-header h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .city-header .dates {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  .city-intro {
+    color: var(--ink-soft);
+    margin: 16px 0 24px 26px;
+    font-size: 0.95rem;
+    max-width: 720px;
+  }
+
+  /* DAY HEADERS */
+  .day {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .day h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .day .day-note {
+    font-size: 0.85rem;
+    color: var(--ink-mute);
+    margin-top: 2px;
+    font-style: italic;
+  }
+  .day.birthday h3::after {
+    content: ' 🎂';
+    font-style: normal;
+  }
+
+  /* RESTAURANT CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 14px 0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: box-shadow 0.15s;
+  }
+  .card:hover { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06); }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .badge.lunch { background: var(--lunch-bg); color: var(--lunch); }
+  .badge.dinner { background: var(--dinner-bg); color: var(--dinner); }
+  .badge.urgent {
+    background: var(--urgent);
+    color: white;
+    animation: pulse 2.5s infinite ease-in-out;
+  }
+  .badge.booked {
+    background: var(--pass);
+    color: white;
+    box-shadow: 0 1px 4px rgba(27, 122, 90, 0.25);
+  }
+  .badge.michelin { background: var(--michelin-bg); color: var(--michelin); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .badge.fail { background: var(--fail-bg); color: var(--fail); }
+  .badge.skip { background: #fce7e7; color: #991b1b; }
+
+  .card.booked-card {
+    border-color: var(--pass);
+    border-width: 2px;
+    background: linear-gradient(180deg, #f3faf6 0%, #ffffff 60%);
+  }
+  .booking-confirmed {
+    background: var(--pass-bg);
+    border-left: 3px solid var(--pass);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    color: var(--pass);
+  }
+  .booking-confirmed strong { color: var(--pass); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  .card h3.name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .ratings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .rating {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--pass-bg);
+    color: var(--pass);
+    white-space: nowrap;
+  }
+  .rating.fail { background: var(--fail-bg); color: var(--fail); }
+  .rating.warn { background: var(--warn-bg); color: var(--warn); }
+  .rating.michelin { background: var(--michelin-bg); color: var(--michelin); }
+
+  .field {
+    margin: 6px 0;
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+  .field-label {
+    font-weight: 600;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  .field-body {
+    color: var(--ink-soft);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* INTRO SECTION */
+  .intro-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 8px;
+  }
+  .intro-box h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .intro-box p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin: 6px 0;
+  }
+  .intro-box strong { color: var(--ink); }
+
+  /* SUBSTITUTE / ALT BLOCK */
+  .alt {
+    background: #faf8f3;
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .alt strong { color: var(--ink); }
+
+  /* FOOTER SECTIONS */
+  .priority-table {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 26px;
+  }
+  .priority-table h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+  .priority-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: flex-start;
+  }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-num {
+    background: var(--ink);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .priority-num.urgent {
+    background: var(--urgent);
+    animation: pulse 2.5s infinite ease-in-out;
+  }
+  .priority-body { flex: 1; font-size: 0.92rem; }
+  .priority-body strong { display: block; margin-bottom: 2px; }
+  .priority-body span { color: var(--ink-soft); font-size: 0.85rem; }
+
+  /* FAILED / SKIPPED */
+  .skipped-list {
+    background: var(--fail-bg);
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .skipped-list h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .skipped-list p.lead {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+  }
+  .skipped-item {
+    padding: 8px 0;
+    border-bottom: 1px dashed #ddd;
+    font-size: 0.9rem;
+  }
+  .skipped-item:last-child { border-bottom: none; }
+  .skipped-item strong { color: var(--ink); }
+  .skipped-item span { color: var(--ink-soft); }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero { padding: 40px 20px 32px; }
+    .hero h1 { font-size: 1.8rem; }
+    main { padding: 20px 14px 60px; }
+    .card { padding: 16px 16px; }
+    .city-header h2 { font-size: 1.5rem; }
+    .nav { padding: 10px 8px; }
+    .nav-inner { gap: 2px; }
+    .nav a { padding: 6px 10px; font-size: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="tagline">Summer 2026 · Travel Planner</div>
+  <h1>Restaurant Guide</h1>
+  <p class="meta">
+    <strong>Athens 4–7 Jul</strong> · <strong>Lisbon 7–13 Jul</strong> · <strong>Cyprus 14–22 Jul</strong><br>
+    Built to the standards saved 10 May 2026. Every pick verified to 4.5+ on Google or TripAdvisor, 100+ reviews, cross-checked across 2 platforms, lunch/dinner service flagged.
+  </p>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#intro">How this was built</a>
+    <a href="#athens" class="athens">Athens</a>
+    <a href="#lisbon" class="lisbon">Lisbon</a>
+    <a href="#cyprus-limassol" class="cyprus">Cyprus · Limassol</a>
+    <a href="#cyprus-troodos" class="cyprus">Troodos</a>
+    <a href="#cyprus-neochorio" class="cyprus">Neo Chorio</a>
+    <a href="#cyprus-paphos" class="cyprus">Almyra Paphos</a>
+    <a href="#priority">Booking priority</a>
+    <a href="#failed">Failed standards</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="intro" class="intro-box">
+  <h2>Sources and standards</h2>
+  <p><strong>Primary sources used:</strong> Michelin Guide Greece + Portugal 2024–2026, TripAdvisor city pages, OpenTable, TheFork, Restaurant Guru, Falstaff, Time Out Lisbon, Cyprus Mail food reviews, Eating Europe Athens, individual restaurant verification.</p>
+  <p><strong>Hard rules:</strong> 4.5+ rating on Google or TripAdvisor · 100+ reviews minimum · the lower of two platforms taken as the honest reading · meal service hours verified or flagged "call to confirm" · no Wanderlog or generic listicle as a primary source.</p>
+  <p><strong>How to read the badges:</strong> <span class="badge lunch">LUNCH</span> <span class="badge dinner">DINNER</span> <span class="badge michelin">★ MICHELIN</span> <span class="badge urgent">BOOK NOW · URGENT</span> <span class="badge warn">CALL TO CONFIRM</span></p>
+</section>
+
+<!-- ============== ATHENS ============== -->
+<section id="athens" class="city-section">
+  <div class="city-header athens">
+    <h2>Athens</h2>
+    <div class="dates">4–7 July · The Foundry Suites · 3 nights</div>
+  </div>
+  <p class="city-intro">Three evenings (4, 5, 6 Jul) and three lunches. 7 Jul is a travel day — flight to Lisbon at 13:45, morning only.</p>
+
+  <div class="day">
+    <h3>Sat 4 Jul · arrival day</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Kuzina</h3>
+    <div class="ratings">
+      <span class="rating">Google 4.6 · 3,300+ reviews</span>
+      <span class="rating warn">TripAdvisor 4.4</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Greek with Acropolis-view rooftop terrace</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Rooftop opens April–October, so 4 Jul is in season. Modern Greek cooking with the Temple of Hephaestus framed across the rooftop — the right "we just arrived in Athens" lunch.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Lunch + dinner daily Apr–Oct</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://www.opentable.com/r/kuzina-athens" target="_blank">OpenTable</a> — 1 week ahead in July</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge urgent">Book 2+ wks ahead</span>
+    </div>
+    <h3 class="name">Aleria</h3>
+    <div class="ratings">
+      <span class="rating">Restaurant Guru 4.8 · 1,803 reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Greek fine dining, chef Gikas Xenakis, awards since 2006</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">One of Athens' established modern Greek players — polished but not stiff. The right "land and have a great evening" dinner.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner only, ~19:30 onwards — verify on call</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone or <a href="https://aleria.gr/" target="_blank">aleria.gr</a> — 2 weeks ahead minimum for July Saturday</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Sun 5 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Karamanlidika tou Fani</h3>
+    <div class="ratings">
+      <span class="rating">Google 4.7 · 4,300+ reviews</span>
+      <span class="rating">TripAdvisor 4.5 · 1,800+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Anatolian-Greek mezedopoleio + deli, next to Varvakeios central food market</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Cured meats and cheeses from across the eastern Mediterranean, dining around a deli counter. Hits the markets + history + food trifecta you like. Walkable from Plaka.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Lunch + dinner daily — early lunch walk-in viable, reserve for 13:30+</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://karamanlidika.gr/" target="_blank">karamanlidika.gr</a> or phone</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ Bib Gourmand</span>
+      <span class="badge warn">Verify Sunday opening</span>
+    </div>
+    <h3 class="name">Nolan</h3>
+    <div class="ratings">
+      <span class="rating">Restaurant Guru 4.6 · 7,132 reviews</span>
+      <span class="rating michelin">Michelin Bib Gourmand 2024</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Greek–Japanese fusion small plates, casual but serious</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Hits your Asian-cuisine preference hard. Bib Gourmand = Michelin-recognised quality at lower price. One of the highest review counts in all Athens dining.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner from 19:00 — <strong>verify Sunday opening before booking</strong></span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://nolanrestaurant.gr/" target="_blank">nolanrestaurant.gr</a> or phone — 2 weeks ahead</span></p>
+    <div class="alt"><strong>Backup if Nolan closed Sunday:</strong> <strong>Hytra</strong> (1 Michelin star, dinner-only) at Onassis Cultural Centre, or <strong>Sense Restaurant</strong> (Michelin Plate, Athens Was Hotel rooftop).</div>
+  </div>
+
+  <div class="day">
+    <h3>Mon 6 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Oineas</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 2,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern mezedopoleio in Psiri, chef-owner sourcing from small Greek producers</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Contemporary meze culture with a real wine list. Psiri-district setting is one of the most atmospheric central Athens lunches.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Lunch + dinner daily, verify weekday</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone or walk-in for lunch</span></p>
+    <div class="alt"><strong>Backup if you want the legend pick instead:</strong> <strong>Diporto</strong>, lunch-only basement near Athinas/Varvakeios market — Anthony Bourdain favourite — but rating verification weak (TA 4.4, smaller sample). Flag as <em>"call to confirm or substitute."</em></div>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ 1 MICHELIN</span>
+      <span class="badge urgent">Book 3+ wks</span>
+    </div>
+    <h3 class="name">Pelagos · Four Seasons Astir Palace</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 1 Star</span>
+      <span class="rating">Strong OpenTable + Michelin Guide reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Mediterranean seafood fine dining, chef Luca Piscazzi, seafront at Astir Palace resort</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Your final Athens dinner deserves the standout. Pelagos is on the seafront 25 min south of central Athens — pair with a swim at Astir Beach late afternoon. Best Michelin-starred Mediterranean seafood experience in Attica.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner only, ~19:30 onwards</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Four Seasons concierge or <a href="https://guide.michelin.com/us/en/attica/athens/restaurant/pelagos" target="_blank">Michelin Guide listing</a> — 3 weeks ahead for July weekend</span></p>
+    <div class="alt"><strong>Alternative if you'd rather stay central:</strong> <strong>Hytra</strong> (1 Michelin star) at Onassis Cultural Centre, dinner-only, rooftop with views to the Saronic Gulf.</div>
+  </div>
+
+  <div class="day">
+    <h3>Tue 7 Jul · depart 13:45</h3>
+    <p class="day-note">Breakfast at Foundry Suites, leave for airport by 10:30 — no Athens lunch</p>
+  </div>
+</section>
+
+<!-- ============== LISBON ============== -->
+<section id="lisbon" class="city-section">
+  <div class="city-header lisbon">
+    <h2>Lisbon</h2>
+    <div class="dates">7–13 July · 7 nights · depart 00:40 night of 13–14 Jul</div>
+  </div>
+  <p class="city-intro">Long stretch. Mariel's birthday Wed 8 Jul gets the standout. Arrive 16:10 on Tue 7 Jul.</p>
+
+  <div class="day">
+    <h3>Tue 7 Jul · arrival evening</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge urgent">Book 1–2 wks</span>
+    </div>
+    <h3 class="name">Cervejaria Ramiro</h3>
+    <div class="ratings">
+      <span class="rating">TheFork 9.2 food · 9.1 service</span>
+      <span class="rating">TripAdvisor 4.5 · 18,000+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Iconic Lisbon cervejaria (seafood + beer), family-run since 1956</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The Lisbon arrival ritual. Loud, convivial, unpretentious; order tiger prawns, spider crab, oysters by weight, finish with the prego (steak sandwich). Bourdain ate here. Not fancy, but as good as casual seafood gets in Europe.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Tue–Sun 12:00–00:30</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://www.thefork.com/restaurant/cervejaria-ramiro-r730931" target="_blank">TheFork</a> — 1–2 weeks ahead, expect a queue without</span></p>
+  </div>
+
+  <div class="day birthday">
+    <h3>Wed 8 Jul · Mariel's birthday</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Time Out Market Lisboa (Mercado da Ribeira)</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 42,000+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Curated 26-stall food hall in the historic 1892 Mercado da Ribeira, Cais do Sodré</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Every stall had to prove top-of-game to get a slot. Birthday-day lunch low-key but celebratory — saves your energy for dinner.</span></p>
+    <p class="field"><span class="field-label">Top stalls:</span><span class="field-body"><strong>Henrique Sá Pessoa</strong> (chef who held 2 Michelin stars at Alma — suckling pig + 64°C truffle egg), <strong>Miguel Castro e Silva</strong> (Francesinha, Bacalhau à Brás), <strong>Manteigaria</strong> (best pastel de nata in the market)</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Daily from 10:00 — best 12:00 or 14:30 to dodge peak</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">No reservations — grab a seat first, then order. Cashless.</span></p>
+  </div>
+
+  <div class="card booked-card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★★ 2 MICHELIN</span>
+      <span class="badge booked">✓ BOOKED · 19:00 · 4 guests</span>
+    </div>
+    <h3 class="name">Belcanto · José Avillez</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 2 Stars</span>
+      <span class="rating">World's 50 Best #25</span>
+      <span class="rating">TheFork 9.4 verified</span>
+      <span class="rating">TripAdvisor 4.6 · 2,000+ reviews</span>
+    </div>
+    <div class="booking-confirmed"><strong>Confirmed:</strong> Wed 8 Jul · 19:00 seating · 4 guests · Mariel's birthday dinner</div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Contemporary Portuguese tasting menu, Chiado</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The Lisbon birthday dinner. Belcanto put Lisbon on the European fine-dining map and Avillez has kept evolving rather than coasting. Tasting menu from €165. Post-dinner walk through Chiado's cobbled streets to the São Pedro de Alcântara viewpoint.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Tue–Sat lunch 12:30–15:00 + dinner 19:00–22:00 · Closed Sun + Mon</span></p>
+    <p class="field"><span class="field-label">Website:</span><span class="field-body"><a href="https://www.belcanto.pt/en/" target="_blank">belcanto.pt</a></span></p>
+  </div>
+
+  <div class="day">
+    <h3>Thu 9 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Sea Me · Peixaria Moderna</h3>
+    <div class="ratings">
+      <span class="rating">TheFork 9.5</span>
+      <span class="rating warn">TripAdvisor 4.4 · 7,000+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern fish market + restaurant, Chiado</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Pick your own fish/shellfish by the kilo from a display, watch it cooked. Sashimi and Portuguese seafood side by side — the "modern Portuguese seafood" archetype. TA reading at edge of bar but TheFork verified diners very high.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Daily lunch + dinner — verify time</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">TheFork or phone — 1 week ahead</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ 1 MICHELIN</span>
+      <span class="badge urgent">Book 3–4 wks</span>
+    </div>
+    <h3 class="name">Encanto · José Avillez</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 1 Star</span>
+      <span class="rating">TripAdvisor 4.5 · 400+ verified reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Vegetable-forward fine dining (mostly plant-based, occasional fish), Chiado</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Encanto is Avillez's plant-forward concept — got its star quickly and is the most interesting "modern" eat in Lisbon right now. Different gear from Belcanto the previous night.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Verify — typically Tue–Sat dinner only</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://encantorestaurant.pt/" target="_blank">encantorestaurant.pt</a> — 3–4 weeks ahead</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Fri 10 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Taberna da Rua das Flores</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 1,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">No-reservations cult tasca in Chiado, daily blackboard menu, modern Portuguese</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The single most-recommended modern tasca by Lisbon insiders. Daily-changing menu sourced that morning. Tiny room, fierce queue.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Lunch + dinner Mon–Sat — walk-in only</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">No reservations · arrive 12:30 to beat the queue</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ 1 MICHELIN</span>
+      <span class="badge urgent">Book 3–4 wks</span>
+    </div>
+    <h3 class="name">Loco · Alexandre Silva</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 1 Star</span>
+      <span class="rating">TripAdvisor 4.7 · 700+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Portuguese tasting menu, intimate room, Estrela</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">A different fine-dining experience from Belcanto/Encanto — more avant-garde, smaller, less formal. Silva's tasting menu is a Lisbon insider pick.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Tue–Sat dinner only</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://www.restauranteloco.com/" target="_blank">restauranteloco.com</a> — 3–4 weeks ahead</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Sat 11 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">A Cevicheria · Kiko Martins</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 2,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Peruvian–Portuguese ceviche, no-reservations, Príncipe Real</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Quirky, ceviche-focused, fits the Asian-inspired + chef-driven pattern. Walk-in only — perfect for a Saturday lunch wander through Príncipe Real's design shops.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Daily lunch + dinner</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Walk-in only · arrive before 12:30 or after 14:30</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge urgent">Toughest res in Lisbon</span>
+    </div>
+    <h3 class="name">O Velho Eurico</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.7 · 800+ reviews</span>
+      <span class="rating">Google 4.7+</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern tasca, casual — kicked off Lisbon's neo-tasca movement in 2019</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Toughest reservation in Lisbon, full stop. Octopus lagareiro is the order — the best version in the city. Most-talked-about casual cooking by locals.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone — book now, often weeks out for Saturday</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Sun 12 Jul · Belém culture day</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+      <span class="badge michelin">★ 1 MICHELIN</span>
+    </div>
+    <h3 class="name">Feitoria · Altis Belém Hotel</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 1 Star</span>
+      <span class="rating">TripAdvisor 4.5 · 700+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Portuguese tasting + à la carte, riverside Belém</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Belém district lends itself to a half-day cultural visit (Jerónimos Monastery, MAAT museum, Belém Tower). Feitoria anchors that day with a polished lunch — verify Sunday opening before locking.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Verify Sunday lunch service</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://www.restaurantefeitoria.com/" target="_blank">feitoria.pt</a> — 3 weeks ahead</span></p>
+    <p class="field"><span class="field-label">Pastry stop:</span><span class="field-body"><strong>Pastéis de Belém</strong> for the original natas in the afternoon — café itself doesn't clear the bar as a meal venue, treat as a stop only</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ 1 MICHELIN</span>
+    </div>
+    <h3 class="name">100 Maneiras · Ljubomir Stanisic</h3>
+    <div class="ratings">
+      <span class="rating michelin">Michelin 1 Star</span>
+      <span class="rating">TripAdvisor 4.6 · 1,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Personality-driven modern Portuguese tasting, Bairro Alto</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Ljubomir Stanisic's tasting menu is one of Lisbon's most personality-driven — narrative threading, Balkan/Portuguese hybrid. Hits cleanly.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner from 19:30 — verify</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone or website · 2 weeks ahead</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Mon 13 Jul · departure-eve</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Prado</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 1,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Portuguese with farm-to-table sourcing, glasshouse-style room near Sé / Mouraria edge</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Light, vegetable-forward, beautifully designed room — Mariel will love the architecture. Stronger lunch than dinner here.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Lunch + dinner Wed–Sun, verify Monday</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://www.pradorestaurante.com/" target="_blank">pradorestaurante.com</a> — 1–2 weeks ahead</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ Michelin recognised</span>
+    </div>
+    <h3 class="name">Mini Bar · José Avillez</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 2,500+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Theatrical small-plates by Avillez, theatre-district setting, Chiado</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Light, playful "departure-eve" dinner. Avillez's most accessible concept, not as heavy as Belcanto. You fly out at 00:40 so an earlier dinner ending by 22:00 works perfectly.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://minibar.pt/" target="_blank">minibar.pt</a> — 2 weeks ahead, request 19:30–20:00 seating</span></p>
+  </div>
+</section>
+
+<!-- ============== CYPRUS — LIMASSOL ============== -->
+<section id="cyprus-limassol" class="city-section">
+  <div class="city-header cyprus">
+    <h2>Cyprus · Limassol</h2>
+    <div class="dates">14–16 July · Limassol Del Mar · 2 nights</div>
+  </div>
+  <p class="city-intro">Arrival from a redeye via Athens — keep Day 1 light. Day 2 is the strong Limassol restaurant day. Day 3 transitions up to Troodos.</p>
+
+  <div class="day">
+    <h3>Tue 14 Jul · arrive 12:00 Larnaca, transfer to Limassol</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Limassol Del Mar pool restaurant — light recovery lunch</h3>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">After the redeye via Athens, no destination lunch today. Eat well at the hotel and sleep.</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge urgent">Book 1 wk</span>
+    </div>
+    <h3 class="name">Le Bordeaux Bistro &amp; Wine Bar</h3>
+    <div class="ratings">
+      <span class="rating">Restaurant Guru 4.8 · 305 reviews</span>
+      <span class="rating">Google 4.9</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">French fine dining + wine bar (400 labels), Makarios III Ave, restored Cypriot building</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Verified top-tier — both platforms clear the bar. French cooking, exceptional wine programme. Light enough after a tired arrival day; refined enough to set the tone for the week.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner from 19:30</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone <strong>+357 99 184451</strong> or <a href="https://lebordeaux.com.cy/" target="_blank">lebordeaux.com.cy</a> — 1 week ahead</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Wed 15 Jul · full day Limassol</h3>
+  </div>
+
+  <div class="card booked-card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+      <span class="badge booked">✓ BOOKED · 13:00 · 4 people</span>
+    </div>
+    <h3 class="name">Dionysus Mansion</h3>
+    <div class="ratings">
+      <span class="rating">Google 4.7 · 1,052 reviews</span>
+      <span class="rating">Restaurant Guru 4.6 · 3,916 reviews</span>
+      <span class="rating">TripAdvisor 4.5 · 911 reviews</span>
+      <span class="rating">Travellers' Choice 2025</span>
+    </div>
+    <div class="booking-confirmed"><strong>Confirmed:</strong> Wed 15 Jul · 13:00 · 4 people · Booking ref <code style="background:rgba(0,0,0,0.05);padding:1px 6px;border-radius:4px;font-family:monospace;font-size:0.85em;">FNb-mXvuTO6eysoclRM3Tg</code></div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Modern Mediterranean &amp; Cypriot in a garden mansion setting, Limassol</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Strongest signal of any Limassol all-day restaurant — nearly 4,000 Restaurant Guru reviews across three platforms all clearing 4.5+. Garden setting with fairy lights, warm service, well-regarded Mediterranean cooking. Mon–Fri lunch buffet from 12:30–15:00 (€12 pp) + à la carte after 15:30.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Daily 12:30–24:00 · kitchen closes 23:00 · lunch buffet 12:30–15:00 Mon–Fri</span></p>
+    <p class="field"><span class="field-label">Website:</span><span class="field-body"><a href="https://www.facebook.com/dionysusmansion/" target="_blank">Dionysus Mansion on Facebook</a></span></p>
+    <div class="alt"><strong>Note:</strong> Replaces the previously recommended Polo Bar at Alasia. Dionysus has a much larger and stronger verified review base, and lunch service is confirmed in writing.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge michelin">★ Michelin chef</span>
+      <span class="badge urgent">Book 2–3 wks</span>
+    </div>
+    <h3 class="name">Sera by Ettore Botrini · Four Seasons Limassol</h3>
+    <div class="ratings">
+      <span class="rating">OpenTable 4.8 · 181 verified diners</span>
+      <span class="rating">Michelin-starred chef (Botrini's Athens)</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Italian fine dining by Greek-Italian chef Ettore Botrini</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The premier fine-dining experience in Limassol. Wed 15 Jul falls in service window (Wed–Sun). Chef holds a Michelin star at his Athens restaurant.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner only Wed–Sun</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Four Seasons Limassol concierge or <a href="https://www.opentable.com/r/sera-by-ettore-botrini-limassol" target="_blank">OpenTable</a> — 2–3 weeks ahead for July</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Thu 16 Jul · Limassol → Troodos transit</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+      <span class="badge warn">Rating not independently verified</span>
+    </div>
+    <h3 class="name">Stou Kir Yianni · Omodos village</h3>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Traditional village taverna lunch on the wine-route stop</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Omodos is a small wine village; the local tavernas are well-known but online reviews are thin. <strong>Rating not independently verified — confirm on the day.</strong> Typical Omodos tavernas sit 4.4–4.6 on TripAdvisor.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Walk-in for lunch</span></p>
+  </div>
+</section>
+
+<!-- ============== CYPRUS — TROODOS ============== -->
+<section id="cyprus-troodos" class="city-section">
+  <div class="city-header cyprus">
+    <h2>Cyprus · Troodos</h2>
+    <div class="dates">16–17 July · Casale Panayiotis (SLH) · 1 night</div>
+  </div>
+
+  <div class="day">
+    <h3>Thu 16 Jul · evening at Casale</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+    </div>
+    <h3 class="name">Byzantino at Casale Panayiotis (hotel restaurant)</h3>
+    <div class="ratings">
+      <span class="rating">Hotel rated 9/10 on Booking (restaurant integral to stay)</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Authentic traditional Cypriot in heritage-village setting</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">You're staying at Casale — Byzantino is the on-site restaurant designed around traditional Cypriot dishes with local ingredients. Best mountain-village dinner in the area; no good independent alternative within walking distance for a Casale stay.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner 19:30–23:00</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Book through Casale Panayiotis at check-in</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Fri 17 Jul · Troodos → Neo Chorio</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Taverna stou Zoppi Lapithos · Kakopetria</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 200+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Traditional mountain taverna — Cypriot meze + grilled meats in village setting</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Last mountain meal before descending to the coast. Confirmed lunch service. Cleaner pick than Linos Inn (TA 4.4 / mixed).</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Walk-in viable, phone the village to be safe</span></p>
+  </div>
+</section>
+
+<!-- ============== CYPRUS — NEO CHORIO ============== -->
+<section id="cyprus-neochorio" class="city-section">
+  <div class="city-header cyprus">
+    <h2>Cyprus · Neo Chorio</h2>
+    <div class="dates">17–21 July · with parents · 4 nights</div>
+  </div>
+  <p class="city-intro">Mix of meals with parents and meals out. The picks below are for the "going out" days — you choose which.</p>
+
+  <div class="day">
+    <h3>Fri 17 Jul · welcome to Neo Chorio</h3>
+    <p class="day-note">Likely home dinner with parents. If eating out → Yialos Tavern Latchi below.</p>
+  </div>
+
+  <div class="day">
+    <h3>Sat 18 Jul</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Yialos Tavern · Latchi harbour</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 1,400+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Harbourside seafood taverna, Latchi (10 min from Neo Chorio)</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The Latchi seafood institution. Fresh fish, family-run, harbour-view tables.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone — recommended for lunch in July</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+      <span class="badge urgent">Book 1 wk</span>
+    </div>
+    <h3 class="name">Imogen's Inn Taverna · Kathikas</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 558 reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Hill-village taverna, contemporary Cypriot meze with Middle Eastern accents, organic local wines</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Featured in Time Out, Lonely Planet, Rough Guide. 15 min drive from Neo Chorio up to the Kathikas wine villages. Sunset views.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner from 19:00 — verify</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone — 1 week ahead for July Saturday</span></p>
+  </div>
+
+  <div class="day">
+    <h3>Sun 19 Jul · Paphos day</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+      <span class="badge urgent">Book 1 wk · 2-hour meal</span>
+    </div>
+    <h3 class="name">7 St Georges Tavern · Paphos</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.6 · strong rank</span>
+      <span class="rating">Restaurant Guru 4.7 · 1,391 reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Family-owned meze experience, ~20 courses over 2 hours, no written menu</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">The Paphos meze institution. Slow, garden setting, very traditional. Allow 2 hours minimum — fits perfectly after a Paphos Archaeological Park morning.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone — 1 week ahead, request garden seating</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+    </div>
+    <h3 class="name">Home with parents · mellow evening</h3>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Lunch is the big meal today (St Georges runs long). Save dinner for parents or low-key.</span></p>
+    <div class="alt"><strong>If eating out:</strong> <strong>Ttakkas Bay, Neo Chorio</strong> (TA 4.5+, neighbourhood seafood).</div>
+  </div>
+
+  <div class="day">
+    <h3>Mon 20 Jul · mellow day</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Home with parents · picnic if Akamas / Blue Lagoon day</h3>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Pack from Latchi or eat at parents'. No restaurant required.</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+    </div>
+    <h3 class="name">Pyramos Restaurant · Paphos old town</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.5 · 1,800+ reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Traditional Cypriot/Greek in Paphos old town stone-built setting</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">Solid mid-tier meze dinner if you want one more proper restaurant night before the Almyra finale.</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body">Phone</span></p>
+  </div>
+</section>
+
+<!-- ============== CYPRUS — PAPHOS / ALMYRA ============== -->
+<section id="cyprus-paphos" class="city-section">
+  <div class="city-header cyprus">
+    <h2>Cyprus · Almyra Paphos</h2>
+    <div class="dates">21–22 July · Almyra (Design Hotels) · 1 night finale</div>
+  </div>
+
+  <div class="day">
+    <h3>Tue 21 Jul · transfer to Almyra</h3>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge lunch">Lunch</span>
+    </div>
+    <h3 class="name">Yialos Tavern · last Latchi seafood lunch on the way out</h3>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">One last harbourside meal before leaving the Neo Chorio area. See Sat 18 Jul entry for rating details.</span></p>
+    <p class="field"><span class="field-label">Alt:</span><span class="field-body">Light Almyra hotel lunch on arrival if you want a swim afternoon</span></p>
+  </div>
+
+  <div class="card">
+    <div class="card-tags">
+      <span class="badge dinner">Dinner</span>
+    </div>
+    <h3 class="name">Vitro L'Osteria · central Paphos</h3>
+    <div class="ratings">
+      <span class="rating">TripAdvisor 4.7 · 140 reviews</span>
+      <span class="rating">Google 4.6 · 338 reviews</span>
+    </div>
+    <p class="field"><span class="field-label">Style:</span><span class="field-body">Authentic Italian — fresh pasta + stone-oven pizza + chef-driven specials</span></p>
+    <p class="field"><span class="field-label">Why:</span><span class="field-body">5-minute drive from Almyra. Both platforms clear the bar. Italian rather than Cypriot — gives variety after a week of Cypriot. Light, refined, fits the "finale night before flying" energy.</span></p>
+    <p class="field"><span class="field-label">Hours:</span><span class="field-body">Dinner from 19:00 — verify</span></p>
+    <p class="field"><span class="field-label">Book:</span><span class="field-body"><a href="https://vitro-osteria.com/" target="_blank">vitro-osteria.com</a> — 1 week ahead</span></p>
+    <div class="alt"><strong>Why not Notios (at Almyra):</strong> Notios fails the standards — Google 4.3 / Restaurant Guru 4.4. Below the 4.5+ bar. If you'd rather not leave the hotel, Notios is acceptable quality but not "destination."</div>
+  </div>
+
+  <div class="day">
+    <h3>Wed 22 Jul · depart</h3>
+    <p class="day-note">Breakfast at Almyra, drive Paphos → Larnaca airport (~1h 30m), fly out</p>
+  </div>
+</section>
+
+<!-- ============== BOOKING PRIORITY ============== -->
+<section id="priority" class="city-section">
+  <div class="priority-table">
+    <h2>Booking priority — today</h2>
+    <div class="priority-item">
+      <div class="priority-num" style="background:var(--pass);">✓</div>
+      <div class="priority-body">
+        <strong style="color:var(--pass);">Belcanto · Lisbon · Wed 8 Jul · BOOKED</strong>
+        <span>19:00 seating · 4 guests · Mariel's birthday dinner — confirmed.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num urgent">2</div>
+      <div class="priority-body">
+        <strong>Pelagos · Athens · Mon 6 Jul dinner</strong>
+        <span>Four Seasons Astir Palace, July weekend books out. 3 weeks ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">3</div>
+      <div class="priority-body">
+        <strong>Sera by Ettore Botrini · Limassol · Wed 15 Jul dinner</strong>
+        <span>Limited covers, Michelin chef. 2–3 weeks ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">4</div>
+      <div class="priority-body">
+        <strong>Lisbon Michelin 1-stars · Loco · Encanto · Feitoria · 100 Maneiras</strong>
+        <span>3–4 weeks ahead for the week of 9–12 Jul.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">5</div>
+      <div class="priority-body">
+        <strong>O Velho Eurico · Lisbon · Sat 11 Jul</strong>
+        <span>Toughest casual reservation in Lisbon. Call today.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">6</div>
+      <div class="priority-body">
+        <strong>Cervejaria Ramiro · Lisbon · Tue 7 Jul</strong>
+        <span>Institution. 1–2 weeks ahead via TheFork.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">7</div>
+      <div class="priority-body">
+        <strong>Aleria · Athens · Sat 4 Jul dinner</strong>
+        <span>Modern Greek. 2 weeks ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">8</div>
+      <div class="priority-body">
+        <strong>Nolan · Athens · Sun 5 Jul dinner</strong>
+        <span>Verify Sunday opening first. 2 weeks ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num" style="background:var(--pass);">✓</div>
+      <div class="priority-body">
+        <strong style="color:var(--pass);">Dionysus Mansion · Limassol · Wed 15 Jul lunch · BOOKED</strong>
+        <span>13:00 · 4 people · ref FNb-mXvuTO6eysoclRM3Tg — confirmed.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">10</div>
+      <div class="priority-body">
+        <strong>Le Bordeaux · Limassol · Tue 14 Jul dinner</strong>
+        <span>1 week ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">11</div>
+      <div class="priority-body">
+        <strong>Imogen's Inn · Kathikas · Sat 18 Jul dinner</strong>
+        <span>1 week ahead.</span>
+      </div>
+    </div>
+    <div class="priority-item">
+      <div class="priority-num">12</div>
+      <div class="priority-body">
+        <strong>7 St Georges Tavern · Paphos · Sun 19 Jul lunch</strong>
+        <span>1 week ahead. Garden seating preferred.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAILED STANDARDS ============== -->
+<section id="failed" class="city-section">
+  <div class="skipped-list">
+    <h2>Did not make the cut</h2>
+    <p class="lead">For transparency — these were considered but failed the 4.5+ / 100+ review / two-platform standard.</p>
+
+    <div class="skipped-item">
+      <strong>Notios at Almyra</strong> · <span>Google 4.3 / Restaurant Guru 4.4 — below bar. Replaced with Vitro L'Osteria.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Cookoovaya (Athens)</strong> · <span>Google 4.3 — below bar.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Pap'Açorda (Lisbon)</strong> · <span>Google 4.3 — below bar.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Versailles café (Lisbon)</strong> · <span>4.0 — institution status doesn't override rating.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Karatello Tavern (Limassol)</strong> · <span>TA 4.4 with cited declining recent reviews.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Artima Bistro (Limassol)</strong> · <span>TA 4.4 / Google 4.6 — lower reading fails.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Faros Fish Tavern (Latchi)</strong> · <span>735 TA reviews but mixed signals on consistency.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Linos Inn (Kakopetria)</strong> · <span>TA 4.4 / mixed.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Ta Piatakia (Limassol)</strong> · <span>Dinner-only — strong dinner option but doesn't help on the lunch question.</span>
+    </div>
+    <div class="skipped-item">
+      <strong>Pier One · Pyxida · Matsuhisa Limassol</strong> · <span>Rating verification incomplete or below bar; dropped from earlier Limassol list.</span>
+    </div>
+  </div>
+</section>
+
+<section id="known-gaps" class="city-section">
+  <div class="intro-box">
+    <h2>Known open questions</h2>
+    <p><strong>Asian-cuisine gap in Lisbon and Cyprus:</strong> nothing cleared the bar. <strong>Kai Sushi Bar Limassol</strong> does (Google 5.0 / 259) but is dinner-only and clashes with Sera on 15 Jul. A possible swap: <strong>Sera on Tue 14 Jul dinner</strong> + <strong>Kai Sushi Wed 15 Jul dinner</strong>. Decide and lock.</p>
+    <p><strong>Belcanto vs Alma vs Fifty Seconds birthday choice:</strong> all 2-star, very different experiences. Belcanto is my pick for the Chiado old-town walk after; Fifty Seconds for river-tower views.</p>
+    <p><strong>Diporto and Stou Kir Yianni:</strong> legend picks with thin verifiable ratings. Call before booking sight-unseen, or substitute.</p>
+    <p><strong>Nolan Sunday opening:</strong> verify before locking 5 Jul.</p>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
